@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yahya • Game Dev & Creator</title>
+  <meta name="description" content="Yahya's pro landing page – games, projects, about, and contact. Clean, fast, responsive, with animated background."/>
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    /* ====== CSS RESET (tiny) ====== */
+    *,*::before,*::after{box-sizing:border-box}html,body{height:100%}body{margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+
+    /* ====== THEME ====== */
+    :root{
+      --bg:#0b1020;             /* base background (dark) */
+      --text:#e6f1ff;           /* body text */
+      --muted:#9db0cc;          /* muted text */
+      --card:#101731cc;         /* glass card */
+      --stroke:#1e2a4a66;       /* subtle border */
+      --brand:#38bdf8;          /* cyan */
+      --brand-2:#a78bfa;        /* purple */
+      --accent:#22c55e;         /* green */
+      --danger:#ef4444;         /* red */
+      --shadow: 0 10px 30px rgba(2,8,23,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    body.light{--bg:#f6f7fb;--text:#0b1020;--muted:#475569;--card:#ffffffcc;--stroke:#cbd5e166}
+
+    /* ====== ANIMATED BACKGROUND ====== */
+    .bg-animate{
+      position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(120deg,#0b1020 0%,#111b3b 60%,#0b1020 100%);
+    }
+    .blob{position:absolute;filter:blur(60px);opacity:.55;mix-blend-mode:screen;animation: drift 22s linear infinite}
+    .b1{width:44vmax;height:44vmax;background:radial-gradient(circle at 30% 30%, var(--brand), transparent 60%);top:-10vmax;left:-10vmax}
+    .b2{width:40vmax;height:40vmax;background:radial-gradient(circle at 70% 30%, var(--brand-2), transparent 60%);top:-8vmax;right:-12vmax;animation-duration:26s}
+    .b3{width:46vmax;height:46vmax;background:radial-gradient(circle at 50% 70%, #22d3ee, transparent 60%);bottom:-12vmax;left:10vmax;animation-duration:28s}
+    @keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+
+    /* ====== LAYOUT ====== */
+    .wrap{max-width:var(--max);margin-inline:auto;padding:0 20px}
+    .grid{display:grid;gap:18px}
+
+    /* ====== NAV ====== */
+    header{position:sticky;top:0;backdrop-filter:saturate(130%) blur(14px);background:linear-gradient(180deg,var(--card),transparent);border-bottom:1px solid var(--stroke);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text)}
+    .brand .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+    nav a{padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:600}
+    nav a:hover, nav a.active{color:var(--text);background:#ffffff14}
+    .nav-cta{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid var(--stroke);background:#ffffff10;color:var(--text);font-weight:700;box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{transform:translateY(-1px);background:#ffffff18}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:0;color:#07121f}
+
+    .burger{display:none}
+
+    /* Ensure mobile menu is hidden by default on all sizes (fix) */
+    .mobile{display:none;position:absolute;inset:64px 20px auto 20px;background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:10px;z-index:45}
+    .mobile a{display:block;padding:12px 14px;border-radius:12px}
+    .mobile.show{display:block}
+
+    @media (max-width:860px){
+      nav{display:none}
+      .burger{display:inline-flex}
+      /* mobile remains controlled by .mobile.show */
+    }
+
+    /* ====== HERO ====== */
+    .hero{color:var(--text);padding:64px 0 36px}
+    .hero .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);background:#ffffff12;color:var(--muted);font-weight:700}
+    h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:14px 0}
+    .lead{font-size:clamp(16px,2.6vw,18px);color:var(--muted);max-width:680px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .hero .card{aspect-ratio:1/1;border-radius:22px;background:var(--card);border:1px solid var(--stroke);box-shadow:var(--shadow);display:grid;place-items:center}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:#ffffff10;border:1px solid var(--stroke);padding:14px;border-radius:16px;text-align:center;color:var(--text)}
+    .stat b{font-size:22px}
+    @media (max-width:860px){.hero .inner{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+
+    /* ====== SECTIONS ====== */
+    section{padding:42px 0}
+    .section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+    h2{font-size:clamp(22px,3.8vw,34px);margin:0;color:var(--text)}
+    p.muted{color:var(--muted);margin:0}
+
+    /* ====== CARDS ====== */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;color:var(--text)}
+    .card h3{margin:6px 0 6px;font-size:18px}
+    .card .meta{color:var(--muted);font-size:14px}
+    @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.cards{grid-template-columns:1fr}}
+
+    /* ====== TESTIMONIAL ====== */
+    .quote{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
+    .quote .who{display:flex;align-items:center;gap:12px}
+    .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand))}
+
+    /* ====== CONTACT ====== */
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--stroke);background:#0b102018;color:var(--text);outline:none}
+    textarea{min-height:120px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:640px){.two{grid-template-columns:1fr}}
+
+    /* ====== FOOTER ====== */
+    footer{padding:24px 0;color:var(--muted);border-top:1px solid var(--stroke)}
+
+    /* ====== BADGES & CHIPS ====== */
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#ffffff12;border:1px solid var(--stroke);color:var(--muted);font-weight:700}
+
+    /* ====== AD / PARTNER SLOT (placeholder) ====== */
+    .ad-slot{background:repeating-linear-gradient(45deg,#ffffff10 0 12px,#ffffff0e 12px 24px);border:1px dashed var(--stroke);border-radius:16px;color:var(--muted);display:grid;place-items:center;height:120px}
+
+    /* Responsive canvas container */
+    .canvas-wrap{width:100%;max-width:420px}
+    canvas{width:100%;height:auto;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="bg-animate" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <!-- ====== NAVBAR ====== -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Yahya Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Yahya • Game Dev</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="#games">Games</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn" id="themeBtn" title="Toggle light/dark" aria-pressed="false">🌓 Theme</button>
+        <a class="btn primary" href="#contact">Hire / Collab</a>
+        <button class="btn burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="wrap mobile" id="mobileNav" aria-label="Mobile Menu" aria-hidden="true">
+      <a href="#games" onclick="toggleMobile()">Games</a>
+      <a href="#projects" onclick="toggleMobile()">Projects</a>
+      <a href="#about" onclick="toggleMobile()">About</a>
+      <a href="#contact" onclick="toggleMobile()">Contact</a>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <main id="home" class="wrap hero">
+    <div class="inner">
+      <div>
+        <span class="eyebrow">🚀 Leveling up everyday</span>
+        <h1>Hi, I’m <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Yahya</span> — a student game-dev building 2D & 3D fun projects.</h1>
+        <p class="lead">I make small arcade games, FNAF-style experiments, and web toys. Check out my work below, or drop a message to collab. This site is lightweight, fast, and mobile-friendly.</p>
+        <div class="cta">
+          <a class="btn primary" href="#games">🎮 Play my games</a>
+          <a class="btn" href="#projects">🧩 See projects</a>
+          <a class="btn" href="#contact">📬 Contact me</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statGames">12</b><div>Games</div></div>
+          <div class="stat"><b id="statPlays">25k+</b><div>Plays</div></div>
+          <div class="stat"><b id="statYears">2</b><div>Years coding</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <!-- Simple inline demo canvas (responsive + DPR aware) -->
+        <div class="canvas-wrap">
+          <canvas id="demo" width="420" height="420" aria-label="Animated demo"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== GAMES ====== -->
+  <section id="games" class="wrap">
+    <div class="section-title">
+      <h2>Featured Games</h2>
+      <span class="chip">Made with Godot • Unity • JS</span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>Ball Catcher DX</h3>
+        <p class="meta">HTML5 • Touch & Keyboard • Life Power-ups</p>
+        <p>Fast reflex game. Catch the balls, dodge bombs, grab the blue life orb.</p>
+        <div class="ad-slot" aria-label="Ad placeholder">Your Ad / Partner here</div>
+        <p><a class="btn" href="#" onclick="alert('Hook this to your game URL')">▶ Play</a></p>
+      </article>
+      <article class="card">
+        <h3>Night Watch (FNAF-style)</h3>
+        <p class="meta">Scratch Prototype → Web</p>
+        <p>Monitor cameras, manage power, survive the night. Jumpscares optional 😄</p>
+        <p><a class="btn" href="#" onclick="alert('Hook this to your game URL')">▶ Play</a></p>
+      </article>
+      <article class="card">
+        <h3>Mini Racer 3D</h3>
+        <p class="meta">Godot 4 • Android Build</p>
+        <p>Small city track with checkpoints and ghost lap.</p>
+        <p><a class="btn" href="#" onclick="alert('Hook this to your game URL')">▶ Play</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects" class="wrap">
+    <div class="section-title">
+      <h2>Projects & Tools</h2>
+      <p class="muted">Some experiments, libraries, and school work.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>JS Particle Library</h3>
+        <p class="meta">Open-source • MIT</p>
+        <p>Drop-in confetti & sparkles for any website. Ultra small.</p>
+        <p><a class="btn" href="#" onclick="alert('Link your repo')">📦 View Repo</a></p>
+      </article>
+      <article class="card">
+        <h3>Flappy Clone</h3>
+        <p class="meta">Canvas • 60 FPS</p>
+        <p>Classic side-scroller with skins and score leaderboard.</p>
+        <p><a class="btn" href="#" onclick="alert('Hook to game')">▶ Play</a></p>
+      </article>
+      <article class="card">
+        <h3>CLI Zakat Helper</h3>
+        <p class="meta">Python • School project</p>
+        <p>Simple calculator that estimates if zakat is due and how much.</p>
+        <p><a class="btn" href="#" onclick="alert('Link to project')">📄 Read More</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIAL ====== -->
+  <section class="wrap">
+    <div class="section-title">
+      <h2>What People Say</h2>
+      <span class="chip">Feedback matters ❤️</span>
+    </div>
+    <div class="quote">
+      <div>“Yahya learns insanely fast and ships polished mini-games. Great communication and creativity.”</div>
+      <div class="who">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <strong>Mentor @ Codingal</strong>
+          <div class="meta">Teacher’s Day Tribute</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="wrap">
+    <div class="section-title">
+      <h2>About Me</h2>
+      <span class="chip">Student • 12 y/o • Pakistan</span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>Focus</h3>
+        <p>2D arcade, beginner-friendly 3D, and fun prototypes. I love fast feedback, clean UI, and simple controls.</p>
+      </article>
+      <article class="card">
+        <h3>Skills</h3>
+        <p>Godot, Unity basics, JavaScript/HTML/CSS, Scratch, a bit of Python. Export to Web, Android, and Windows.</p>
+      </article>
+      <article class="card">
+        <h3>Goals</h3>
+        <p>Publish a mobile game with ads, get a feature on CrazyGames, and collaborate with other young devs.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="wrap">
+    <div class="section-title">
+      <h2>Contact</h2>
+      <p class="muted">Say salaam, propose a collab, or ask for a build.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1.1fr .9fr">
+      <form id="contactForm">
+        <div class="two">
+          <input required name="name" placeholder="Your name" />
+          <input required type="email" name="email" placeholder="Email" />
+        </div>
+        <input name="subject" placeholder="Subject (optional)" />
+        <textarea required name="message" placeholder="Message"></textarea>
+        <div class="two">
+          <button class="btn primary" type="submit">📨 Send (demo)</button>
+          <button class="btn" type="button" id="copyMail">📋 Copy my email</button>
+        </div>
+        <small class="muted">Tip: Connect this form to Formspree/Netlify or your own backend to receive messages.</small>
+      </form>
+      <div class="card">
+        <h3>Connect</h3>
+        <p class="muted">Replace with your real links:</p>
+        <p>📧 <a href="mailto:you@example.com" id="emailLink">you@example.com</a></p>
+        <p>🌐 <a href="#" onclick="alert('Add your itch.io / CrazyGames / GitHub link')">itch.io / CrazyGames</a></p>
+        <p>▶️ <a href="#" onclick="alert('Add your YouTube link')">YouTube</a></p>
+        <p class="muted">Ad space or partner logo can go in the placeholder above.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span>© <span id="year"></span> Yahya. Built with 💙 and vanilla HTML/CSS/JS.</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="chip" href="#home">Back to top ↑</a>
+          <a class="chip" id="dlBtn" href="#">⬇ Download HTML</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== LIGHT/DARK THEME TOGGLE ======
+    const themeBtn = document.getElementById('themeBtn');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    if(localStorage.getItem('theme')==='light' || (prefersLight && !localStorage.getItem('theme'))){
+      document.body.classList.add('light');
+      themeBtn.setAttribute('aria-pressed', 'true');
+    }
+    themeBtn.addEventListener('click',()=>{
+      const isLight = document.body.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeBtn.setAttribute('aria-pressed', String(isLight));
+    });
+
+    // ====== MOBILE NAV ======
+    const burger = document.getElementById('burger');
+    const mobileNav = document.getElementById('mobileNav');
+    function toggleMobile(){
+      const showing = mobileNav.classList.toggle('show');
+      mobileNav.setAttribute('aria-hidden', !showing);
+      burger.setAttribute('aria-expanded', showing);
+    }
+    if(burger){ burger.addEventListener('click', toggleMobile); }
+
+    // ====== YEAR ======
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== CONTACT (DEMO ONLY) ======
+    const email = 'you@example.com';
+    document.getElementById('emailLink').href = 'mailto:'+email;
+    document.getElementById('copyMail').addEventListener('click', async ()=>{
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(email);
+          alert('Email copied: '+email);
+        } else {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = email; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          alert('Email copied: '+email);
+        }
+      }catch(err){
+        alert('Could not copy email — please copy manually: '+email);
+      }
+    });
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('This is a demo. Connect to Formspree/Netlify or your backend to actually send.');
+    });
+
+    // ====== DOWNLOAD THE PAGE AS FILE ======
+    document.getElementById('dlBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'yahya-landing.html'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    });
+
+    // ====== HERO CANVAS MINI-DEMO (responsive + DPR aware) ======
+    const c = document.getElementById('demo');
+    const ctx = c.getContext('2d');
+    let w = 420, h = 420, t = 0;
+    // resize canvas to container and handle devicePixelRatio
+    function resizeCanvas(){
+      const rect = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      w = Math.max(240, Math.round(rect.width));
+      h = Math.round(rect.width * (c.height / c.width)); // keep square since original is square
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(w * dpr);
+      c.style.height = (rect.width) + 'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0); // scale drawing to dpr
+    }
+    window.addEventListener('resize', resizeCanvas);
+    // init resize
+    resizeCanvas();
+
+    // particles (recreate to fit new sizes)
+    function makeBalls(n = 28){
+      return Array.from({length:n}, (_,i)=>({
+        x: Math.random()*w, y: Math.random()*w, r: 2+Math.random()*3, vx: -1+Math.random()*2, vy: -1+Math.random()*2
+      }));
+    }
+    let balls = makeBalls();
+
+    function loop(){
+      t += 0.016;
+      ctx.clearRect(0,0,w,w);
+      // background grid
+      ctx.globalAlpha = 0.08; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+      for(let i=0;i<12;i++){ ctx.beginPath(); ctx.arc(w/2,w/2,30+i*14,0,Math.PI*2); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+      // orbits + balls
+      balls.forEach((b,i)=>{
+        b.x += b.vx; b.y += b.vy;
+        if(b.x < 0 || b.x > w) b.vx *= -1;
+        if(b.y < 0 || b.y > w) b.vy *= -1;
+        ctx.beginPath(); ctx.fillStyle = i%7===0 ? '#22c55e' : (i%5===0 ? '#a78bfa' : '#38bdf8');
+        ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill();
+      });
+      // center text
+      ctx.font = '700 18px system-ui,Segoe UI,Roboto'; ctx.fillStyle = '#dbeafe'; ctx.textAlign = 'center';
+      ctx.fillText('Play • Learn • Build', w/2, w - 18);
+      requestAnimationFrame(loop);
+    }
+    // restart loop when resized so positions fit
+    window.addEventListener('resize', ()=>{ balls = makeBalls(); });
+    loop();
+  </script>
+</body>
+</html>

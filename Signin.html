@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login & Signup Modal</title>
+<style>
+body {font-family: Arial, Helvetica, sans-serif;}
+* {box-sizing: border-box;}
+
+button {
+  background-color: #04AA6D;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+button:hover {opacity:1;}
+
+.cancelbtn {background-color: #f44336;}
+.container {padding: 16px;}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+  padding-top: 50px;
+}
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto 15% auto;
+  border: 1px solid #888;
+  width: 90%;
+  max-width: 500px;
+  border-radius:10px;
+}
+.close {
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  font-size: 35px;
+  font-weight: bold;
+  color: #f1f1f1;
+}
+.close:hover {color:#f44336; cursor:pointer;}
+input[type=text], input[type=password], input[type=email], input[type=file] {
+  width: 100%;
+  padding: 12px;
+  margin: 5px 0 15px 0;
+  border: none;
+  background: #f1f1f1;
+  border-radius:4px;
+}
+input:focus {background-color:#ddd; outline:none;}
+.clearfix::after {content:""; display:table; clear:both;}
+</style>
+</head>
+<body>
+
+<h2>Modal Login & Signup</h2>
+<button onclick="document.getElementById('mainModal').style.display='block'" style="width:auto;">Open Form</button>
+
+<div id="mainModal" class="modal">
+  <span onclick="document.getElementById('mainModal').style.display='none'" class="close">&times;</span>
+  <div class="modal-content">
+    <div class="container">
+      <h1>Login</h1>
+      <form onsubmit="return validateLogin()">
+        <label><b>Username</b></label>
+        <input type="text" placeholder="Enter Username" name="uname" required>
+        <label><b>Password</b></label>
+        <input type="password" placeholder="Enter Password (min 8 letters)" name="psw" required minlength="8"
+               pattern="[A-Za-z]{8,}" title="At least 8 letters only">
+        <button type="submit">Login</button>
+      </form>
+      <hr>
+      <h1>Sign Up</h1>
+      <form onsubmit="return validateSignup()" enctype="multipart/form-data">
+        <label><b>Email</b></label>
+        <input type="email" placeholder="Enter Email" name="email" required>
+
+        <label><b>Password</b></label>
+        <input type="password" placeholder="Enter Password (min 8 letters)" name="psw" required minlength="8"
+               pattern="[A-Za-z]{8,}" title="At least 8 letters only">
+
+        <label><b>Repeat Password</b></label>
+        <input type="password" placeholder="Repeat Password" name="psw-repeat" required>
+
+        <label><b>Gender</b></label><br>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female" required> Female
+        <input type="radio" name="gender" value="Other" required> Other
+        <br><br>
+
+        <label><b>Upload Your Video</b></label>
+        <input type="file" name="video" accept="video/*" required>
+
+        <label>
+          <input type="checkbox" checked="checked" name="remember"> Remember me
+        </label>
+
+        <div class="clearfix">
+          <button type="button" onclick="document.getElementById('mainModal').style.display='none'" class="cancelbtn">Cancel</button>
+          <button type="submit">Sign Up</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function validateLogin() {
+  // Add custom login validation if needed
+  return true;
+}
+
+function validateSignup() {
+  const form = event.target;
+  const psw = form.psw.value;
+  const repeat = form['psw-repeat'].value;
+  if (psw !== repeat) {
+    alert("Passwords do not match!");
+    return false;
+  }
+  return true;
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('mainModal');
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
